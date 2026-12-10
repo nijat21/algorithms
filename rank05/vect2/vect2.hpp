@@ -16,13 +16,12 @@ class vect2 {
     vect2 &operator=(const vect2 &source);
 
     int operator[](int index) const;
-    int &operator[](int index); // NON-COST
+    int &operator[](int index); // NON-CONST
 
     vect2 operator-() const;
     vect2 operator*(int num) const;
 
     vect2 &operator*=(int num);
-
     vect2 &operator+=(const vect2 &obj);
     vect2 &operator-=(const vect2 &obj);
     vect2 &operator*=(const vect2 &obj);

@@ -1,5 +1,6 @@
 #include "vect2.hpp"
 #include <iostream>
+#include <stdexcept>
 
 vect2::vect2() : x(0), y(0) {}
 
@@ -18,33 +19,23 @@ vect2 &vect2::operator=(const vect2 &source) {
 vect2::~vect2() {}
 
 int vect2::operator[](int index) const {
-    switch (index) {
-    case 0:
+    if(index == 0)
         return x;
-    case 1:
+    if(index == 1)
         return y;
-    default:
-        std::cerr << "Invalid index." << std::endl;
-        break;
-    }
-    return -1;
+    throw std::out_of_range("Invalid index.");
 }
 
 int &vect2::operator[](int index) {
-    switch (index) {
-    case 0:
+    if(index == 0)
         return x;
-    case 1:
+    if(index == 1)
         return y;
-    default:
-        std::cerr << "Invalid index." << std::endl;
-        break;
-    }
-    return x;
+    throw std::out_of_range("Invalid index.");
 }
 
 vect2 vect2::operator-() const {
-    return vect2(x - 1, y - 1);
+    return vect2(-x, -y);
 }
 
 vect2 vect2::operator*(int num) const {
@@ -58,7 +49,6 @@ vect2 &vect2::operator*=(int num) {
 }
 
 vect2 &vect2::operator+=(const vect2 &obj) {
-
     x += obj.x;
     y += obj.y;
     return *this;
@@ -89,28 +79,26 @@ vect2 vect2::operator*(const vect2 &obj) const {
 }
 
 vect2 &vect2::operator++() {
-    x++;
-    y++;
+    ++x;
+    ++y;
     return *this;
 }
 
 vect2 vect2::operator++(int) {
     vect2 tmp(*this);
-    x++;
-    y++;
+    ++(*this);
     return tmp;
 }
 
 vect2 &vect2::operator--() {
-    x--;
-    y--;
+    --x;
+    --y;
     return *this;
 }
 
 vect2 vect2::operator--(int) {
     vect2 tmp(*this);
-    x--;
-    y--;
+    --(*this);
     return tmp;
 }
 
@@ -122,7 +110,6 @@ bool vect2::operator!=(const vect2 &obj) const {
     return !(*this == obj);
 }
 
-// why this
 vect2 operator*(int num, const vect2 &obj) {
     return obj * num;
 }
