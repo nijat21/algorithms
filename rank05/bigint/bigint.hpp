@@ -12,31 +12,36 @@ class bigint {
         bigint & operator=(const bigint& rhs);
         ~bigint();
 
-        // addition, comparison and "digitshift" (42 << 3 == 42000) and (1337 >> 2 == 13))
+        std::string getNum() const;
+
         bigint operator+(const bigint& rhs) const;
         bigint& operator++();
-        bigint operator++(int) const;
+        bigint operator++(int);
         bigint& operator+=(const bigint& rhs);
 
-        bigint operator<<(const int& num) const;
-        bigint& operator<<=(const int& num);
-        bigint operator>>(const int& num) const;
-        bigint& operator>>=(const int& num);
+        bigint operator<<(unsigned int num) const;
+        bigint operator>>(unsigned int num) const;
+        bigint& operator<<=(unsigned int num);
+        bigint& operator>>=(unsigned int num);
 
         bigint operator<<(const bigint& rhs) const;
-        bigint& operator<<=(const bigint& rhs);
         bigint operator>>(const bigint& rhs) const;
+        bigint& operator<<=(const bigint& rhs);
         bigint& operator>>=(const bigint& rhs);
-
-        bool operator<(const bigint& rhs) const;
-        bool operator<=(const bigint& rhs) const;
-        bool operator>(const bigint& rhs) const;
-        bool operator>=(const bigint& rhs) const;
+        
         bool operator==(const bigint& rhs) const;
         bool operator!=(const bigint& rhs) const;
 
-        std::string num;
+        bool operator<(const bigint& rhs) const;
+        bool operator>(const bigint& rhs) const;
+        bool operator<=(const bigint& rhs) const;
+        bool operator>=(const bigint& rhs) const;
+
+    private:
+        std::string str;
 };
+
+unsigned int operator+(const bigint& rhs);
 
 std::ostream& operator<<(std::ostream& os, const bigint& obj);
 
