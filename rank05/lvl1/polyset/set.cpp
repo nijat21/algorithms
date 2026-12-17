@@ -1,9 +1,8 @@
 #include "set.hpp"
-#include <cstddef>
 
-set::set(const searchable_bag &src) : data(src) {}
+set::set(searchable_bag &src) : data(src) {}
 
-set::set(const set &src) {}
+set::set(const set &src) : data(src.data) {}
 
 // differenc for searchable array and tree
 set &set::operator=(const set &rhs) {
@@ -14,3 +13,28 @@ set &set::operator=(const set &rhs) {
 }
 
 set::~set() {}
+
+void set::clear() {
+    data.clear();
+}
+
+void set::insert(int item) {
+    if (!data.has(item))
+        data.insert(item);
+}
+
+void set::insert(int *items, int count) {
+    data.insert(items, count);
+}
+
+bool set::has(int num) {
+    return data.has(num);
+}
+
+void set::print() {
+    data.print();
+}
+
+searchable_bag &set::get_bag() const {
+    return data;
+}

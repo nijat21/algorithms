@@ -1,6 +1,7 @@
 #include "searchable_array_bag.hpp"
 #include "searchable_bag.hpp"
 #include "searchable_tree_bag.hpp"
+#include "set.hpp"
 #include <iostream>
 
 int main(int argc, char **argv) {
