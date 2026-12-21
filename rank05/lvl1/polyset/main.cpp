@@ -2,6 +2,7 @@
 #include "searchable_bag.hpp"
 #include "searchable_tree_bag.hpp"
 #include "set.hpp"
+#include <algorithm>
 #include <iostream>
 
 int main(int argc, char **argv) {
@@ -33,6 +34,7 @@ int main(int argc, char **argv) {
 
     set sa(*a);
     set st(*t);
+    int list[] = {1, 2, 3, 4};
     for (int i = 1; i < argc; i++) {
         st.insert(atoi(argv[i]));
         sa.insert(atoi(argv[i]));
@@ -42,14 +44,7 @@ int main(int argc, char **argv) {
         sa.get_bag().print();
         st.print();
         sa.clear();
-        sa.insert(
-            (int[]){
-                1,
-                2,
-                3,
-                4,
-            },
-            4);
+        sa.insert(list, 4);
         std::cout << std::endl;
     }
 

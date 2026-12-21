@@ -6,20 +6,21 @@
 class set {
   public:
     set(searchable_bag &src);
-    set(const set &src);
-    set &operator=(const set &rhs);
     ~set();
 
+    void insert(int);
+    void insert(int *array, int size);
+    void print() const;
     void clear();
-    void insert(int item);
-    void insert(int *items, int count);
-    bool has(int sum);
-    void print();
-    searchable_bag &set::get_bag() const;
+
+    bool has(int) const;
+    searchable_bag &get_bag() const;
 
   private:
     set();
-    searchable_bag &data;
+    set(const set &);
+    set &operator=(const set &);
+    searchable_bag &bag;
 };
 
 #endif
